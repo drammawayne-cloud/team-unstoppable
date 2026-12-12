@@ -11,17 +11,17 @@
 @media(prefers-reduced-motion:reduce){.orbit,.record{animation:none;will-change:auto}}
 
 /* Crown and shield brand alignment — main site only. Intro intentionally unchanged. */
-:root{--bg:#0b0b0d;--panel:#1b1715;--ink:#faf4e9;--muted:#c0b5a5;--lime:#e0ba7d;--line:#564632}
+:root{--bg:#07152f;--panel:#0e1e3c;--ink:#f8f7f2;--muted:#b8c6dc;--lime:#e4bd62;--line:#294676}
 body{background:var(--bg)}
-header{background:#111012;border-bottom:1px solid #655039;box-shadow:0 4px 24px #0005}
+header{background:#091834;border-bottom:1px solid #294676;box-shadow:0 4px 24px #0008}
 header .brand,footer .brand{color:#f9e6c6}
 header .official-tu-logo,footer .official-tu-logo{object-fit:contain;box-shadow:0 0 0 1px #e0ba7d40}
-.hero{background:radial-gradient(ellipse at 77% 37%,#4c37245e,transparent 56%)}
+.hero{background:radial-gradient(ellipse at 77% 37%,#27467b66,transparent 56%)}
 .hero .eyebrow,.section-head .eyebrow,.story .eyebrow{color:#e0ba7d}
 .hero h1 em,.story h2 em,.section-head h2 em,.booking h2 em{color:#e0ba7d}
 .button,.small-button:hover{background:#e0ba7d;color:#14110e;border-color:#e0ba7d}
 .button:hover{background:#f6d49b}
-.marquee{background:#e0ba7d;color:#17110b}
+.marquee{background:#e4bd62;color:#07152f}
 .card,.empty,.frequency{border-color:#564632}
 .player{border-top:1px solid #665038;background:#141214}
 @media(max-width:700px){header{background:#111012}}
@@ -48,3 +48,6 @@ header .official-tu-logo,footer .official-tu-logo{object-fit:contain;box-shadow:
 .justice-placeholder,.justice-profile-art{display:grid;place-items:center;background:linear-gradient(145deg,#101b36,#047f81 45%,#f4a21a);color:#fff;font-weight:900;letter-spacing:.1em}.justice-placeholder{font-size:4rem}.justice-profile-art{min-height:420px;padding:2rem;font-size:clamp(2rem,5vw,4rem);text-align:center}
 
 .warriah-placeholder{display:grid;place-items:center;background:linear-gradient(140deg,#18242a,#526b7b);color:white;font-size:4rem;font-weight:900}
+
+/* Royal blue and gold homepage direction */
+.art{background:radial-gradient(ellipse at 90% 10%,#23488966,transparent 55%),linear-gradient(135deg,#12264b,#07152f)}.orbit{border-color:#e4bd6233}.booking{background:#0e2143}.radio-feature{background:#2b4f9610}
