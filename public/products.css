@@ -1,0 +1,11 @@
+body{background:radial-gradient(ellipse at top left,#123db7,transparent 68%),#040e29;min-height:100vh}
+main{max-width:1220px;margin:auto;padding:6vw 5%}
+main h1{font:bold clamp(42px,9vw,112px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:12px 0 40px}
+main h2{font:bold clamp(25px,3vw,42px)/1.1 Arial,sans-serif;letter-spacing:-.04em;margin:24px 0 12px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin-bottom:48px}
+.shelf>*{display:flex;flex-direction:column;padding:clamp(22px,4vw,44px);background:linear-gradient(130deg,#0e2b77,#041236);border:1px solid #4664a8;border-radius:18px;overflow-wrap:anywhere}
+.shelf a:hover,.shelf a:focus-visible{border-color:#ffda75}
+.shelf img{width:100%;max-height:350px;object-fit:contain}
+.shelf small,b,.eyebrow{color:#ffda75}
+.shelf p,main>p[role]{color:#c9d9ff;line-height:1.55;margin-bottom:26px}
+.shelf b{margin-top:auto}

@@ -57,3 +57,30 @@ nav.open{display:flex}
 .key-member-grid .member-card .member-portrait{height:88vw;max-height:490px}
 #team{padding-top:32px}
 }
+.ensemble{display:none;position:absolute;inset:3% 5% 17% 13%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;transform:skewX(-5deg);border-block:2px solid var(--lime);overflow:hidden;background:#143bb0}
+.group .ensemble{display:grid}
+.group #portrait{display:none}
+.ensemble img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 23%;mask-image:linear-gradient(transparent,#000 5%,#000 78%,#000b)}
+.ensemble img:nth-child(3){object-position:center 32%}
+.group:after{background:linear-gradient(0deg,#020c29,transparent 24%),linear-gradient(90deg,#0a36ca66,transparent 45%);pointer-events:none}
+.group .switch{bottom:3%}
+.switch{max-width:94%;text-shadow:0 1px 6px #01061c}
+.switch button{flex:none;cursor:pointer}
+#rotate{font-size:14px}
+@media(max-width:760px){
+.ensemble{inset:2% 6% 22%}
+.switch{gap:5px;left:4%;right:4%}
+.switch button{width:38px;height:38px;padding:0}
+.switch strong{font-size:14px}
+.switch small{letter-spacing:1px}
+}
+@media(prefers-reduced-motion:no-preference){
+.member-card img{transition:transform .45s ease}
+.member-card:hover img{transform:scale(1.035)}
+}
+.ensemble img:nth-child(3){object-position:center top}
+@media(min-width:761px){
+.hero-copy{width:53%}
+.group:after{background:linear-gradient(0deg,#020c29,transparent 24%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.ensemble{right:7%}
+}
