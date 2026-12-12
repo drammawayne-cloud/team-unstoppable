@@ -22,6 +22,16 @@ export default {
   try{
    const ip=request.headers.get('CF-Connecting-IP')||'local';const key=await digest(ip);
    if(!await rate(db,'all:'+key,60))return json(429,{error:'Please wait a minute and try again.'});
+   if(p==='/api/youtube/metadata'&&request.method==='GET'){
+    if(!await rate(db,'youtube:'+key,20))return json(429,{error:'Wait a minute before checking another YouTube link.'});
+    const id=url.searchParams.get('id')||'';
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id))return json(400,{error:'A valid YouTube video ID is required.'});
+    const target='https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)+'&format=json';
+    let response;try{response=await fetch(target,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5000)});}catch{return json(502,{error:'YouTube metadata is temporarily unavailable.'});}
+    if(!response.ok)return json(response.status===404?404:502,{error:'YouTube metadata is unavailable for this video.'});
+    const meta=await response.json();
+    return json(200,{id,title:typeof meta.title==='string'?meta.title.slice(0,300):'YouTube video',author:typeof meta.author_name==='string'?meta.author_name.slice(0,160):'YouTube'});
+   }
    if(request.method==='POST'&&(!allowedOrigin(request,env)||!request.headers.get('Content-Type')?.startsWith('application/json')))return json(403,{error:'Request rejected'});
    if(p==='/api/content'&&request.method==='GET'){const {results}=await db.prepare("SELECT id,kind,body FROM records WHERE published=1 AND kind NOT IN ('booking','chat') ORDER BY id DESC").all();return json(200,results.map(r=>({...r,body:JSON.parse(r.body)})));}
    if(p==='/api/chat'&&request.method==='GET'){const {results}=await db.prepare("SELECT id,body FROM records WHERE kind='chat' AND published=1 ORDER BY id DESC LIMIT 50").all();return json(200,results.reverse().map(r=>({...r,body:JSON.parse(r.body)})));}
