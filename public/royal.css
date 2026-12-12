@@ -1,0 +1,59 @@
+:root{--bg:#040e29;--panel:#0a2053;--ink:#fff;--muted:#bbccef;--lime:#ffda75;--line:#294476}
+.site-intro,header,.player{background:#030d29;border-color:#385392;color:white}
+.site-intro .intro-logo span{display:none}
+header{padding:12px 5%;box-shadow:none}
+header .official-tu-logo,footer .official-tu-logo,.site-intro .intro-original-mark{clip-path:polygon(50% 0,88% 6%,87% 25%,95% 25%,92% 62%,99% 80%,75% 86%,50% 99%,25% 86%,1% 80%,8% 62%,5% 25%,13% 25%,12% 6%)}
+nav{gap:clamp(14px,2vw,38px)}
+nav a:hover,.switch a:hover,.player strong span,.hero .eyebrow,.section-head .eyebrow,.section-head h2 em,.booking h2 em{color:var(--lime)}
+.button,.small-button,.play-round,.switch button:hover{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.button,.small-button,.outline,.chat-launch,.menu{border-radius:8px}
+nav .small-button:hover,.button:hover{background:white;color:var(--bg)}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;padding:6% 5%;min-height:clamp(515px,45vw,780px);background:radial-gradient(ellipse at 40% 15%,#174eff,transparent 68%),linear-gradient(125deg,#022fb5,#02143c 73%);overflow:hidden}
+.hero-copy{width:57%;pointer-events:none;z-index:1}
+.actions>*{pointer-events:auto}
+.hero h1{margin:0;line-height:1;letter-spacing:-3px}
+.hero svg{display:block;width:100%;overflow:visible;fill:white;font:900 124px Impact,'Arial Black',Arial,sans-serif}
+.hero .eyebrow{letter-spacing:.28em}
+.motto{font-size:clamp(17px,1.7vw,30px);margin:24px 0 0}
+.outline,.chat-launch,.switch button{background:#00113470;border:1px solid #ffffff80;color:white}
+.outline:hover,.chat-launch:hover{background:#123eb6}
+.spot,.spot:after,#portrait{position:absolute;inset:0;width:100%;height:100%}
+.spot{left:auto;width:51%}
+#portrait{object-fit:cover;object-position:50% 21%;mask-image:linear-gradient(90deg,transparent,#000 48%)}
+.spot:after{content:'';background:linear-gradient(0deg,#020c29 0%,transparent 34%),linear-gradient(105deg,#123fff55,transparent 80%)}
+.switch{position:absolute;bottom:7%;right:10%;display:flex;align-items:center;gap:10px;z-index:1}
+.switch a{margin-right:1.5vw;line-height:1.3}
+.switch small{display:block;color:var(--lime);letter-spacing:2px;font:bold 10px Arial;white-space:pre;margin-bottom:6px}
+.switch strong{font-size:clamp(16px,1.45vw,26px)}
+.switch button{border-radius:50%;width:44px;height:44px;font-size:21px}
+#team{padding-top:55px}
+.key-member-grid .member-card{padding:0 0 22px;overflow:hidden;border-radius:14px;background:var(--panel)}
+.key-member-grid .member-card .member-portrait{width:100%;height:clamp(240px,29vw,500px);object-position:center 17%;border:0;border-radius:0}
+.key-member-grid .member-card :is(h3,p,span){margin-inline:20px}
+.key-member-grid .member-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:16px}
+input,select,textarea,.frequency,.empty{background:var(--panel);border-color:var(--line)}
+.volume input{accent-color:var(--lime)}
+@media(max-width:1000px){
+header{flex-wrap:wrap}
+.menu{display:block;background:none;border:1px solid var(--line);padding:8px 16px}
+nav{display:none;width:100%;flex-direction:column;align-items:start;padding:20px 0}
+nav.open{display:flex}
+.key-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+.hero{display:block;padding:0;min-height:0;background:linear-gradient(#164aff,#01228d)}
+.hero-copy{width:100%;padding:32px 6% 28px}
+.hero h1{margin:0}
+.hero .eyebrow{font-size:10px;margin-bottom:14px}
+.motto{margin:14px 0}
+.hero .actions{display:grid;grid-template-columns:auto auto;gap:8px;margin-top:18px}
+.hero .actions>*{font-size:clamp(11px,3.1vw,14px);padding:13px 3px}
+.spot{position:relative;width:100%;height:clamp(310px,83vw,470px)}
+#portrait{mask-image:none;object-position:50% 29%}
+.spot:after{background:linear-gradient(#01228d,transparent 17%,transparent 52%,#040e29)}
+.switch{left:6%;right:6%;bottom:5%}
+.switch a{flex:1}
+.key-member-grid{grid-template-columns:1fr}
+.key-member-grid .member-card .member-portrait{height:88vw;max-height:490px}
+#team{padding-top:32px}
+}
